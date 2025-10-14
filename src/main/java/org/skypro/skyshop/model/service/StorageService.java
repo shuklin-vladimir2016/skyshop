@@ -1,4 +1,5 @@
 package org.skypro.skyshop.model.service;
+
 import org.skypro.skyshop.model.product.SimpleProduct;
 import org.skypro.skyshop.model.product.DiscountedProduct;
 import org.skypro.skyshop.model.product.Product;
