@@ -30,4 +30,9 @@ public class DiscountedProduct extends Product {
     public int getBasePrice() {
         return basePrice;
     }
+
+    @Override
+    public String getContentType() {
+        return "";
+    }
 }

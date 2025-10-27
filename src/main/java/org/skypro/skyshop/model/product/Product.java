@@ -37,7 +37,7 @@ public abstract class Product implements Searchable {
 
     @Override
     public String toString() {
-        return "Product { id = " + id + " наименование = " + name + ": " + " стоимость = " + price + '}';
+        return "Product {id = " + id + ", name ='" + name + "', price = " + price + "}";
     }
 
     public boolean isSpecial() {
