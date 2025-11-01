@@ -1,24 +1,34 @@
 package org.skypro.skyshop.model.product;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.skypro.skyshop.model.search.Searchable;
 
+import java.util.Objects;
 import java.util.UUID;
 
 public abstract class Product implements Searchable {
     private String name;
-    private int price;
     private final UUID id;
 
-    public Product(UUID id,String name, int price) {
+    public Product(UUID id,String name) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Название продукта не может быть пустым, состоять только из пробелов или быть null.");
+            throw new IllegalArgumentException("The article is incomplete.");
         }
-        if (id == null) {
-            throw new IllegalArgumentException("ID не может быть null.");
-        }
+
         this.name = name;
-        this.price = price;
         this.id = id;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Product product = (Product) o;
+        return Objects.equals(name, product.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(name);
     }
 
     @Override
@@ -31,22 +41,20 @@ public abstract class Product implements Searchable {
         return name;
     }
 
-    public int getPrice() {
-        return price;
-    }
-
-    @Override
-    public String toString() {
-        return "Product { id = " + id + " наименование = " + name + ": " + " стоимость = " + price + '}';
-    }
+    public abstract int getPrice();
 
     public boolean isSpecial() {
-        return true;
+        return false;
+    }
+
+    public String searchTerm() {
+        return name;
     }
 
     @Override
-    public String getSearchTerm() {
-        return name;
+    @JsonIgnore
+    public String getContentType() {
+        return "PRODUCT";
     }
 
 }
